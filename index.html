@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asteroid Shooter</title>
+ <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div id="ui-layer">
+        <!-- HUD -->
+        <div class="flex justify-between p-4 md:p-8">
+            <div class="text-xl md:text-3xl font-bold game-font">SCORE: <span id="score-val">0</span></div>
+            <div class="text-xl md:text-3xl font-bold game-font">LIVES: <span id="lives-val">3</span></div>
+        </div>
+
+        <!-- Start/Game Over Screen -->
+        <div id="overlay" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto bg-black/60 backdrop-blur-sm">
+            <h1 id="overlay-title" class="text-5xl md:text-8xl font-black mb-4 text-cyan-400 game-font">ASTEROIDS</h1>
+            <p id="overlay-desc" class="text-lg md:text-xl mb-8 text-gray-300">Avoid the rocks. Save the galaxy.</p>
+            <button id="start-btn" class="px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-2xl rounded-full transition-all transform hover:scale-110 shadow-lg shadow-cyan-500/50">
+                START GAME
+            </button>
+            <div class="mt-8 text-gray-400 text-sm md:text-base text-center hidden md:block">
+                [Arrows/WASD] Move | [Space/Click] Shoot
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobile-controls" class="absolute bottom-8 left-0 right-0 flex justify-between px-8 pointer-events-auto md:hidden">
+            <div id="joystick-zone" class="w-32 h-32 bg-white/10 rounded-full border border-white/20 relative">
+                <div id="joystick-knob" class="w-12 h-12 bg-cyan-500/50 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+            </div>
+            <button id="shoot-btn" class="w-24 h-24 bg-red-500/30 border-4 border-red-500/50 rounded-full flex items-center justify-center active:scale-90 transition-transform">
+                <span class="text-red-200 font-bold">FIRE</span>
+            </button>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+</body>
+</html>
+
